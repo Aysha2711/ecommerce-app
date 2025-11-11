@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -34,10 +34,12 @@ const ProductDetailPage = () => {
   }, [id, product]);
 
   // Always initialize images & mainImage
-  const images =
+  const images = useMemo(() =>
     product?.images && product.images.length > 0
       ? product.images.map((img) => `${BASE_URL}${img}`)
-      : ["/placeholder1.jpg"];
+      : ["/placeholder1.jpg"],
+    [product?.images]
+  );
   const [mainImage, setMainImage] = useState(images[0]);
 
   // Update main image when product changes
@@ -45,7 +47,7 @@ const ProductDetailPage = () => {
     if (images.length > 0) {
       setMainImage(images[0]);
     }
-  }, [product]);
+  }, [images]);
 
   const handleAddToCart = async () => {
     const userId = localStorage.getItem('userId') || 1;

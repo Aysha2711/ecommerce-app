@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "../styles/Order.css";
 import "../styles/CartPage.css";
-import { FaTimes } from "react-icons/fa";
+
 import { getUserOrders } from "../services/services";
 
 const MyOrders = () => {
